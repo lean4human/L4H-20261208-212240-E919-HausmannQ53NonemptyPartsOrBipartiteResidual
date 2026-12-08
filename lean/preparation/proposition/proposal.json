@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "every finite simple triangle-free graph $G$ of maximum degree at most three",
+      "id": "graph-domain",
+      "lean_fragment": "∀ (V : Type) [Fintype V] [DecidableEq V]\n      (G : SimpleGraph V) [DecidableRel G.Adj],\n    (∀ v, G.degree v ≤ 3) →\n    (¬ ∃ s : Finset V, G.IsNClique 3 s) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a partition $V(G)=L\\sqcup R$ such that $L$ is independent",
+      "id": "partition",
+      "lean_fragment": "∃ L R : Set V, Disjoint L R ∧ L ∪ R = Set.univ ∧ G.IsIndepSet L ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the induced graph $G[V(C)\\cup\\{v\\}]$ is bipartite for every connected component $C$ of $G[R]$ and every vertex $v\\in L$",
+      "id": "local-extension",
+      "lean_fragment": "∀ (C : (G.induce R).ConnectedComponent) (v : V), v ∈ L →\n        (G.induce (Subtype.val '' C.supp ∪ {v})).Colorable 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Both $L$ and $R$ are nonempty, or the induced graph $G[R]$ is bipartite.",
+      "id": "scope-alternatives",
+      "lean_fragment": "((L.Nonempty ∧ R.Nonempty) ∨ (G.induce R).Colorable 2) ∧",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c2a30018fd9e849b43952dce2fc9f23b089598ea",
+  "reading": {
+    "en": {
+      "contribution": "The target retains the component-extension condition and requires two nonempty parts or a bipartite residual graph. The fixed TrureTuring formalization rules out both alternatives on the same finite graph GP(7,2).",
+      "credit": "Will Hausmann posed Question 5.3 in Weighted Max Cut in Subcubic Graphs, arXiv:2611.05178v1, dated 3 November 2026. TrureTuring supplied the GP(7,2) obstruction and its Lean refutation at dd00a190971a4162f6412ee7601c5951db55ab4e.",
+      "motivation": "Theorem 2.2 and the closing paragraph of §5 connect bipartite component extensions with a structural approach to the weighted four-fifths Max Cut conjecture. Theorem 2.2 assumes that the residual components are bipartite.",
+      "statement": "Does every finite simple triangle-free graph $G$ of maximum degree at most three admit a partition $V(G)=L\\sqcup R$ such that $L$ is independent, the induced graph $G[V(C)\\cup\\{v\\}]$ is bipartite for every connected component $C$ of $G[R]$ and every vertex $v\\in L$, and at least one of the following holds for that partition? Both $L$ and $R$ are nonempty, or the induced graph $G[R]$ is bipartite.",
+      "title": "Hausmann’s Question 5.3 with two nonempty parts or a bipartite residual graph"
+    },
+    "zh": {
+      "contribution": "本目标保留逐分支添点条件，并要求划分满足两侧均非空、剩余诱导子图为二分图这两项中的至少一项。TrureTuring 在同一个图 GP(7,2) 上排除了两项。",
+      "credit": "Will Hausmann 在 2026 年 11 月 3 日的 arXiv:2611.05178v1 第 5 节提出问题 5.3。TrureTuring 给出了 GP(7,2) 反例和 Lean 反证，固定提交为 dd00a190971a4162f6412ee7601c5951db55ab4e。",
+      "motivation": "定理 2.2 与第 5 节末段把逐个连通分支添点后的二分性同加权最大割的四分之五猜想联系起来。定理 2.2 要求剩余连通分支均为二分图。",
+      "statement": "对每个最大度至多为三且不含三角形的有限简单图 $G$，是否都存在一个划分 $V(G)=L\\sqcup R$，使得 $L$ 是独立集，对 $G[R]$ 的每个连通分支 $C$ 和每个顶点 $v\\in L$，诱导子图 $G[V(C)\\cup\\{v\\}]$ 都是二分图，并且该划分至少满足以下条件之一？$L$ 与 $R$ 均非空，或诱导子图 $G[R]$ 是二分图。",
+      "title": "Hausmann 问题 5.3（两侧均非空或剩余诱导子图为二分图）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-212240-E919-HausmannQ53NonemptyPartsOrBipartiteResidual",
+  "review_scope": {
+    "boundary_cases": "If L is empty, R covers all vertices and the residual branch requires bipartiteness of G. If R is empty, the residual is bipartite and independence of all of L forces G to be edgeless.",
+    "correspondence": {
+      "conclusion": "The existential partition satisfies independence, the local extension condition, and at least one of the two stated scope alternatives.",
+      "correspondence": "The frozen bilingual text and Lean agree on the universal graph quantifier, the existential partition, the inclusive disjunction and the universal component-extension condition.",
+      "definitions": "The finite simple graph, disjoint exhaustive partition, independence, induced residual graph, connected-component support and induced two-colorability use the corresponding Mathlib objects.",
+      "hypotheses": "Every vertex has degree at most three and the graph has no three-clique. These express the source domain. Decidability instances are available classically.",
+      "reviewer": "site-review-yFLWzknKK0oOK9b7QpNxm-dHdRJH_smRchcnRr070Vk",
+      "scope": "The nonempty-parts reading and the premise of Theorem 2.2 motivate the scoped formulation of Question 5.3 used by TrureTuring. Questions 5.4 and 5.5 instead impose residual component-order bounds at specified odd girths.",
+      "source_statement": "Will Hausmann, Weighted Max Cut in Subcubic Graphs, arXiv:2611.05178v1, §5, Question 5.3. The frozen manuscript specifies the two scope alternatives and cites §2, Theorem 2.2, for residual bipartiteness."
+    },
+    "dependencies": "The frozen target imports Mathlib. The adapter for the counterexample uses the fixed TrureTuring result with Lean 4.35.0 and the pinned Mathlib revision.",
+    "domains": "All finite simple triangle-free graphs with degree at most three per vertex, including disconnected graphs and isolated vertices. The graph and component tests are unweighted.",
+    "nonvacuity": "The local test alone is vacuous for L empty. At that boundary the disjunction forces bipartiteness of the entire graph. GP(7,2) belongs to the domain and fails the combined assertion.",
+    "preparer": "site-publication-c2a30018fd9e849b43952dce2fc9f23b089598ea",
+    "reviewer": "site-review-yFLWzknKK0oOK9b7QpNxm-dHdRJH_smRchcnRr070Vk",
+    "source_sha256": "8c7d5e8c26fe810754dac641aef3cfc410a9a97a0595ecf0727cc2f74160a69a",
+    "target_digest": "f74d8ee804ba117242329df34ad07076dbcea570b3dcdac60cb08bd767b944a8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Will Hausmann"
+    ],
+    "locator": "arXiv:2611.05178v1, §5, Question 5.3, with the stated scope alternatives. See §2, Theorem 2.2, for the explicit residual bipartiteness premise.",
+    "path": "README.md",
+    "prior_credit": "Will Hausmann posed the component-extension question in 2026 and supplied the conditional cut bound in Theorem 2.2. TrureTuring supplied the pentagon obstruction in GP(7,2) and the Lean refutation of the two scoped readings.",
+    "revision": "c2a30018fd9e849b43952dce2fc9f23b089598ea",
+    "sha256": "8c7d5e8c26fe810754dac641aef3cfc410a9a97a0595ecf0727cc2f74160a69a"
+  },
+  "source_digest": "8c7d5e8c26fe810754dac641aef3cfc410a9a97a0595ecf0727cc2f74160a69a",
+  "sources": {
+    "README.md": {
+      "sha256": "8c7d5e8c26fe810754dac641aef3cfc410a9a97a0595ecf0727cc2f74160a69a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Hausmann, arXiv:2611.05178v1, Question 5.3 with the scope condition that\nboth parts are nonempty or the induced graph on the residual part is bipartite. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V] [DecidableEq V]\n      (G : SimpleGraph V) [DecidableRel G.Adj],\n    (∀ v, G.degree v ≤ 3) →\n    (¬ ∃ s : Finset V, G.IsNClique 3 s) →\n    ∃ L R : Set V, Disjoint L R ∧ L ∪ R = Set.univ ∧ G.IsIndepSet L ∧\n      ((L.Nonempty ∧ R.Nonempty) ∨ (G.induce R).Colorable 2) ∧\n      ∀ (C : (G.induce R).ConnectedComponent) (v : V), v ∈ L →\n        (G.induce (Subtype.val '' C.supp ∪ {v})).Colorable 2\n",
+    "state": "preparing",
+    "target_digest": "f74d8ee804ba117242329df34ad07076dbcea570b3dcdac60cb08bd767b944a8"
+  },
+  "target_id": "proposition"
+}
