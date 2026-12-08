@@ -24,6 +24,30 @@
           "value": "问题 5.3 询问，逐个连通分支添点后仍保持二分性的划分能否为加权最大割的四分之五猜想提供所需的图结构。两侧均非空时，可固定独立集中的一个顶点，再把各次添点所得的二染色限制到对应的连通分支，从而得到剩余诱导子图的二染色。第二个条件直接要求剩余诱导子图为二分图，并允许独立集为空。"
         }
       },
+      "review": {
+        "boundary_cases": "If L is empty, R covers all vertices and the residual branch requires bipartiteness of G. If R is empty, the residual is bipartite and independence of all of L forces G to be edgeless.",
+        "correspondence": {
+          "conclusion": "The existential partition satisfies independence, the local extension condition, and at least one of the two stated scope alternatives.",
+          "correspondence": "The frozen bilingual text and Lean agree on the universal graph quantifier, the existential partition, the inclusive disjunction and the universal component-extension condition.",
+          "definitions": "The finite simple graph, disjoint exhaustive partition, independence, induced residual graph, connected-component support and induced two-colorability use the corresponding Mathlib objects.",
+          "hypotheses": "Every vertex has degree at most three and the graph has no three-clique. These express the source domain. Decidability instances are available classically.",
+          "reviewer": "site-review-yFLWzknKK0oOK9b7QpNxm-dHdRJH_smRchcnRr070Vk",
+          "scope": "The nonempty-parts reading and the premise of Theorem 2.2 motivate the scoped formulation of Question 5.3 used by TrureTuring. Questions 5.4 and 5.5 instead impose residual component-order bounds at specified odd girths.",
+          "source_statement": "Will Hausmann, Weighted Max Cut in Subcubic Graphs, arXiv:2611.05178v1, §5, Question 5.3. The frozen manuscript specifies the two scope alternatives and cites §2, Theorem 2.2, for residual bipartiteness."
+        },
+        "dependencies": "The frozen target imports Mathlib. The adapter for the counterexample uses the fixed TrureTuring result with Lean 4.35.0 and the pinned Mathlib revision.",
+        "domains": "All finite simple triangle-free graphs with degree at most three per vertex, including disconnected graphs and isolated vertices. The graph and component tests are unweighted.",
+        "evidence": {
+          "audit_sha256": "eaa6896ddb453bca5d556a2b538cf76d2c58be9d173537e9cc226a914bc1187d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "89730812fffad45735b5ba21efcf0471260cd85eb7eb1751626cdd915e730d45"
+        },
+        "nonvacuity": "The local test alone is vacuous for L empty. At that boundary the disjunction forces bipartiteness of the entire graph. GP(7,2) belongs to the domain and fails the combined assertion.",
+        "preparer": "site-publication-c2a30018fd9e849b43952dce2fc9f23b089598ea",
+        "reviewer": "site-review-yFLWzknKK0oOK9b7QpNxm-dHdRJH_smRchcnRr070Vk",
+        "source_sha256": "8c7d5e8c26fe810754dac641aef3cfc410a9a97a0595ecf0727cc2f74160a69a",
+        "target_digest": "f74d8ee804ba117242329df34ad07076dbcea570b3dcdac60cb08bd767b944a8"
+      },
       "source": {
         "authors": [
           "Will Hausmann"
@@ -34,7 +58,7 @@
         "revision": "c2a30018fd9e849b43952dce2fc9f23b089598ea",
         "sha256": "8c7d5e8c26fe810754dac641aef3cfc410a9a97a0595ecf0727cc2f74160a69a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f74d8ee804ba117242329df34ad07076dbcea570b3dcdac60cb08bd767b944a8"
     }
   }
