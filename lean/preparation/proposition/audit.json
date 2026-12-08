@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Empty and singleton vertex types, isolated vertices, lower degrees and disconnected graphs are allowed.",
+      "clause": "graph-domain",
+      "conclusion": "An input graph satisfying both hypotheses is subject to the partition existence assertion.",
+      "definitions": "`Fintype` presents finiteness. `SimpleGraph` is undirected and loopless. A three-clique consists of three pairwise adjacent distinct vertices.",
+      "dependencies": "Mathlib supplies the graph, degree and clique definitions. Classical decidability instances are available for finite simple graphs.",
+      "hypotheses": "The maximum degree is at most three and there is no three-clique.",
+      "nonvacuity": "The five-cycle and GP(7,2) satisfy the graph hypotheses.",
+      "quantifiers": "Every finite vertex type and graph are quantified before the partition. The degree bound quantifies every vertex.",
+      "scope_and_credit": "Hausmann uses finite simple graphs in §1 and the triangle-free subcubic class in Question 5.3. Theorem 2.2 has its own weighted cubic hypotheses.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty part can be used in the branch requiring residual bipartiteness.",
+      "clause": "partition",
+      "conclusion": "Every vertex belongs to precisely one part, and the left part is independent.",
+      "definitions": "`Disjoint` and union equal to `Set.univ` assert a partition. `IsIndepSet` forbids edges between members of L.",
+      "dependencies": "Mathlib sets, disjointness and graph independence encode the partition and left-side condition.",
+      "hypotheses": "The graph hypotheses govern both branches. Independence of L is required in both.",
+      "nonvacuity": "The choice L empty and R all vertices succeeds in this target exactly when G is bipartite.",
+      "quantifiers": "For each admissible graph there exist sets L and R, before either branch and before the local universal quantifiers.",
+      "scope_and_credit": "The partition and independent left side come from Question 5.3. The frozen statement makes its treatment of empty parts explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Singleton components participate. If L or R is empty the local test is vacuous, with the scope clause still in force.",
+      "clause": "local-extension",
+      "conclusion": "For each pair, the graph induced by the component vertices and v is bipartite. The local condition applies in both scope alternatives.",
+      "definitions": "`Subtype.val` sends the component support from the subtype R into V. `Colorable 2` expresses bipartiteness of the induced extension.",
+      "dependencies": "Mathlib connected components, graph induction and vertex colorability supply the local test.",
+      "hypotheses": "The membership implication restricts v to L. Disjointness places v outside R.",
+      "nonvacuity": "For nonempty L, restrict the local colorings for a fixed vertex in L and combine them across components to color G[R].",
+      "quantifiers": "For every connected component of the actual induced graph on R and every vertex in L, the indicated graph admits a two-coloring.",
+      "scope_and_credit": "The componentwise induced extension is the condition displayed by Will Hausmann in arXiv:2611.05178v1, §5, Question 5.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the empty graph the residual-coloring branch permits both parts empty. For L empty on a nonbipartite graph the disjunction fails.",
+      "clause": "scope-alternatives",
+      "conclusion": "A partition with independent left side and the local extensions must have two nonempty parts or a bipartite residual graph.",
+      "definitions": "`Set.Nonempty` requires a member of the designated set. The second branch colors the entire induced graph on R.",
+      "dependencies": "Question 5.3 motivates the nonempty-parts reading. Theorem 2.2 motivates the residual-bipartiteness condition. Lean's Or encodes the frozen inclusive formulation.",
+      "hypotheses": "Both branches still require a disjoint exhaustive partition, independence, and the local extensions.",
+      "nonvacuity": "With L nonempty the local test already implies residual bipartiteness. Explicit residual bipartiteness supplies that property when L is empty.",
+      "quantifiers": "The inclusive disjunction occurs inside the partition existential. The chosen partition may satisfy one or both alternatives.",
+      "scope_and_credit": "Will Hausmann posed Question 5.3. TrureTuring treated both scope alternatives and formalized their joint refutation with GP(7,2).",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "89730812fffad45735b5ba21efcf0471260cd85eb7eb1751626cdd915e730d45",
+  "repository": "lean4human/L4H-20261208-212240-E919-HausmannQ53NonemptyPartsOrBipartiteResidual",
+  "reviewer_operation": "site-review-yFLWzknKK0oOK9b7QpNxm-dHdRJH_smRchcnRr070Vk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The four anchors cover the full frozen statement. The graph anchor matches the finite simple setting and the triangle and degree hypotheses of Question 5.3. The partition and local anchors cover disjoint exhaustive parts, left-side independence and every component and added vertex. The final anchor covers both branches and the placement of the disjunction within the existential quantifier. The manuscript presents the scope conditions explicitly, with the residual case motivated by Theorem 2.2 and the later TrureTuring refutation credited separately.",
+  "source_digest": "8c7d5e8c26fe810754dac641aef3cfc410a9a97a0595ecf0727cc2f74160a69a",
+  "target_id": "proposition"
+}
