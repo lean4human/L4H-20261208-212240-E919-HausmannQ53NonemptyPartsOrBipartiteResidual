@@ -9,5 +9,33 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-212240-E919-HausmannQ53NonemptyPartsOrBipartiteResidual",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does every finite simple triangle-free graph $G$ of maximum degree at most three admit a partition $V(G)=L\\sqcup R$ such that $L$ is independent, the induced graph $G[V(C)\\cup\\{v\\}]$ is bipartite for every connected component $C$ of $G[R]$ and every vertex $v\\in L$, and at least one of the following holds for that partition? Both $L$ and $R$ are nonempty, or the induced graph $G[R]$ is bipartite.",
+          "title": "Hausmann’s Question 5.3 with two nonempty parts or a bipartite residual graph",
+          "value": "Question 5.3 asks whether componentwise bipartite extensions can supply a partition for the structural approach to the weighted four-fifths Max Cut conjecture. When both sides are nonempty, the local tests imply bipartiteness of the residual graph by restricting the colorings for one fixed vertex of the independent set to each component. The second branch requires residual bipartiteness explicitly and accommodates an empty independent set."
+        },
+        "zh": {
+          "statement": "对每个最大度至多为三且不含三角形的有限简单图 $G$，是否都存在一个划分 $V(G)=L\\sqcup R$，使得 $L$ 是独立集，对 $G[R]$ 的每个连通分支 $C$ 和每个顶点 $v\\in L$，诱导子图 $G[V(C)\\cup\\{v\\}]$ 都是二分图，并且该划分至少满足以下条件之一？$L$ 与 $R$ 均非空，或诱导子图 $G[R]$ 是二分图。",
+          "title": "Hausmann 问题 5.3（两侧均非空或剩余诱导子图为二分图）",
+          "value": "问题 5.3 询问，逐个连通分支添点后仍保持二分性的划分能否为加权最大割的四分之五猜想提供所需的图结构。两侧均非空时，可固定独立集中的一个顶点，再把各次添点所得的二染色限制到对应的连通分支，从而得到剩余诱导子图的二染色。第二个条件直接要求剩余诱导子图为二分图，并允许独立集为空。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Will Hausmann"
+        ],
+        "locator": "arXiv:2611.05178v1, §5, Question 5.3, with the stated scope alternatives. See §2, Theorem 2.2, for the explicit residual bipartiteness premise.",
+        "path": "README.md",
+        "prior_credit": "Will Hausmann posed the component-extension question in 2026 and supplied the conditional cut bound in Theorem 2.2. TrureTuring supplied the pentagon obstruction in GP(7,2) and the Lean refutation of the two scoped readings.",
+        "revision": "c2a30018fd9e849b43952dce2fc9f23b089598ea",
+        "sha256": "8c7d5e8c26fe810754dac641aef3cfc410a9a97a0595ecf0727cc2f74160a69a"
+      },
+      "state": "preparing",
+      "target_digest": "f74d8ee804ba117242329df34ad07076dbcea570b3dcdac60cb08bd767b944a8"
+    }
+  }
 }
